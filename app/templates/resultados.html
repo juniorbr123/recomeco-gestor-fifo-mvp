@@ -1,0 +1,20 @@
+﻿{% extends "base.html" %}
+{% block content %}
+{% if mensagem %}
+<div class="alert alert-success border-start border-5 border-success shadow-sm" role="status">
+  <i class="bi bi-check-circle-fill"></i> <strong>Operação Concluída:</strong> {{ mensagem }}
+</div>
+{% endif %}
+
+<div class="alert alert-warning border-start border-5 border-warning shadow-sm" role="alert">
+  <i class="bi bi-exclamation-triangle-fill"></i> <strong>Prioridade FIFO:</strong> Verifique os lotes com tarja vermelha antes de encerrar o turno.
+</div>
+
+<h1 class="h5 fw-bold mb-2">Resumo Operacional</h1>
+<div class="card p-3 mb-3 shadow-sm">
+  <p class="mb-1">Lotes ativos no galpão: <strong>{{ total_lotes }}</strong></p>
+  <p class="mb-0">Famílias atendidas no ciclo: <strong>{{ atendidas }}</strong></p>
+</div>
+
+<a href="/" class="btn btn-outline-primary btn-touch w-100">Voltar ao Estoque FIFO</a>
+{% endblock %}

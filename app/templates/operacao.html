@@ -1,0 +1,45 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<h1 class="h5 fw-bold mb-3">Entrada de Lote e Entrega (09h-10h)</h1>
+{% if erro %}
+<div class="alert alert-danger border-start border-5 border-danger" role="alert">
+  <i class="bi bi-x-circle-fill"></i> <strong>Atenção:</strong> {{ erro }}
+</div>
+{% endif %}
+
+<form method="post" action="/lotes/novo" class="card p-3 mb-4 shadow-sm">
+  <h2 class="h6 fw-bold mb-2">1. Cadastrar Novo Lote (RF01)</h2>
+  <div class="mb-2">
+    <label for="descricao" class="form-label fw-semibold">Alimento</label>
+    <input id="descricao" name="descricao" class="form-control form-control-lg" required placeholder="Ex.: Feijão Carioca 1kg">
+  </div>
+  <div class="row g-2 mb-3">
+    <div class="col-6">
+      <label for="quantidade" class="form-label fw-semibold">Quantidade</label>
+      <input id="quantidade" name="quantidade" type="number" min="1" value="10" class="form-control form-control-lg" required>
+    </div>
+    <div class="col-6">
+      <label for="validade" class="form-label fw-semibold">Validade</label>
+      <input id="validade" name="validade" type="date" class="form-control form-control-lg" required>
+    </div>
+  </div>
+  <button type="submit" class="btn btn-dark btn-touch w-100">Salvar Lote no Estoque</button>
+</form>
+
+<h2 class="h6 fw-bold mb-2">2. Baixa por Janela Horária (RF03 / RF04)</h2>
+{% for fam in familias %}
+<form method="post" action="/entregas/confirmar" class="card p-3 mb-2 shadow-sm">
+  <input type="hidden" name="codigo_familia" value="{{ fam.codigo }}">
+  <input type="hidden" name="lote_id" value="{{ primeiro_lote_id }}">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <strong>{{ fam.codigo }} — {{ fam.responsavel }}</strong>
+    <span class="small text-muted">CPF: {{ fam.cpf_parcial }}</span>
+  </div>
+  {% if fam.retirado_ciclo %}
+    <button type="button" class="btn btn-secondary btn-touch w-100" disabled><i class="bi bi-check2-all"></i> Entrega já realizada no ciclo</button>
+  {% else %}
+    <button type="submit" class="btn btn-success btn-touch w-100"><i class="bi bi-bag-check-fill"></i> Confirmar Entrega</button>
+  {% endif %}
+</form>
+{% endfor %}
+{% endblock %}

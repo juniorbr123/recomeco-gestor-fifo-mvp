@@ -1,0 +1,18 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<h1 class="h5 fw-bold mb-3">Estoque Prioritário (Ordem FIFO)</h1>
+{% for lote in lotes %}
+<div class="card mb-2 shadow-sm border-start border-5 {% if lote.nivel_prioridade() == 'URGENTE' %}border-danger{% elif lote.nivel_prioridade() == 'ATENCAO' %}border-warning{% else %}border-success{% endif %}">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center">
+      <h2 class="h6 fw-bold mb-1">{{ lote.descricao }}</h2>
+      <span class="badge {% if lote.nivel_prioridade() == 'URGENTE' %}bg-danger{% elif lote.nivel_prioridade() == 'ATENCAO' %}bg-warning text-dark{% else %}bg-success{% endif %}">
+        {% if lote.nivel_prioridade() == 'URGENTE' %}<i class="bi bi-exclamation-octagon-fill"></i> URGENTE{% elif lote.nivel_prioridade() == 'ATENCAO' %}<i class="bi bi-exclamation-triangle-fill"></i> ATENÇÃO{% else %}<i class="bi bi-check-circle-fill"></i> REGULAR{% endif %}
+      </span>
+    </div>
+    <p class="mb-0 small">Saldo: <strong>{{ lote.quantidade }} un.</strong> | Validade: <strong>{{ lote.validade.strftime('%d/%m/%Y') }}</strong></p>
+  </div>
+</div>
+{% endfor %}
+<a href="/operacao" class="btn btn-primary btn-touch w-100 mt-3">Registrar Entrada ou Entrega</a>
+{% endblock %}
