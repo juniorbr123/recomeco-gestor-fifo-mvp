@@ -1,6 +1,6 @@
 ﻿{% extends "base.html" %}
 {% block content %}
-<h1 class="h5 fw-bold mb-3">Entrada de Lote e Entrega (09h-10h)</h1>
+<h1 class="h5 fw-bold mb-3">Entrada de Lote e Entrega</h1>
 {% if erro %}
 <div class="alert alert-danger border-start border-5 border-danger" role="alert">
   <i class="bi bi-x-circle-fill"></i> <strong>Atenção:</strong> {{ erro }}
@@ -13,20 +13,28 @@
     <label for="descricao" class="form-label fw-semibold">Alimento</label>
     <input id="descricao" name="descricao" class="form-control form-control-lg" required placeholder="Ex.: Feijão Carioca 1kg">
   </div>
-  <div class="row g-2 mb-3">
-    <div class="col-6">
-      <label for="quantidade" class="form-label fw-semibold">Quantidade</label>
+  <div class="mb-2">
+    <label for="quantidade" class="form-label fw-semibold">Quantidade (atalhos rápidos)</label>
+    <div class="input-group">
       <input id="quantidade" name="quantidade" type="number" min="1" value="10" class="form-control form-control-lg" required>
+      <button type="button" class="btn btn-outline-dark btn-touch px-3" onclick="somarQtd(1)">+1</button>
+      <button type="button" class="btn btn-outline-dark btn-touch px-3" onclick="somarQtd(5)">+5</button>
+      <button type="button" class="btn btn-outline-dark btn-touch px-3" onclick="somarQtd(10)">+10</button>
     </div>
-    <div class="col-6">
-      <label for="validade" class="form-label fw-semibold">Validade</label>
-      <input id="validade" name="validade" type="date" class="form-control form-control-lg" required>
-    </div>
+  </div>
+  <div class="mb-3">
+    <label for="validade" class="form-label fw-semibold">Validade</label>
+    <input id="validade" name="validade" type="date" class="form-control form-control-lg" required>
   </div>
   <button type="submit" class="btn btn-dark btn-touch w-100">Salvar Lote no Estoque</button>
 </form>
 
 <h2 class="h6 fw-bold mb-2">2. Baixa por Janela Horária (RF03 / RF04)</h2>
+<div class="btn-group w-100 mb-3" role="group" aria-label="Filtro de janela horária">
+  <a href="/operacao?janela=09h-10h" class="btn {% if janela_atual == '09h-10h' %}btn-dark{% else %}btn-outline-dark{% endif %} btn-touch d-flex align-items-center justify-content-center">09h-10h</a>
+  <a href="/operacao?janela=10h-11h" class="btn {% if janela_atual == '10h-11h' %}btn-dark{% else %}btn-outline-dark{% endif %} btn-touch d-flex align-items-center justify-content-center">10h-11h</a>
+</div>
+
 {% for fam in familias %}
 <form method="post" action="/entregas/confirmar" class="card p-3 mb-2 shadow-sm">
   <input type="hidden" name="codigo_familia" value="{{ fam.codigo }}">
@@ -42,4 +50,11 @@
   {% endif %}
 </form>
 {% endfor %}
+
+<script>
+function somarQtd(valor) {
+  const campo = document.getElementById('quantidade');
+  campo.value = (parseInt(campo.value || '0', 10) + valor);
+}
+</script>
 {% endblock %}
