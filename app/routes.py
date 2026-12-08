@@ -9,6 +9,7 @@ service = EstoqueService()
 service.cadastrar_lote("Leite Integral UHT 1L", "perecivel", 24, date(2027, 1, 15))
 service.cadastrar_lote("Arroz Tipo 1 5kg", "nao_perecivel", 65, date(2027, 6, 10))
 service.registrar_familia(Familia("FAM-014", "Ana Paula Souza", "***.458.91*-**", "09h-10h"))
+service.registrar_familia(Familia("FAM-021", "Carlos Eduardo Lima", "***.712.30*-**", "10h-11h"))
 
 
 @bp.get("/")
@@ -18,11 +19,13 @@ def tela_estoque():
 
 @bp.get("/operacao")
 def tela_operacao():
+    janela = request.args.get("janela", "09h-10h")
     lotes = service.listar_fifo()
     primeiro_id = lotes[0].id if lotes else 0
     return render_template(
         "operacao.html",
-        familias=service.listar_familias_por_janela("09h-10h"),
+        familias=service.listar_familias_por_janela(janela),
+        janela_atual=janela,
         primeiro_lote_id=primeiro_id,
         erro=request.args.get("erro"),
     )
@@ -58,7 +61,7 @@ def confirmar_entrega_web():
 
 @bp.get("/resultados")
 def tela_resultados():
-    familias = service.listar_familias_por_janela("09h-10h")
+    familias = service.listar_familias_por_janela("09h-10h") + service.listar_familias_por_janela("10h-11h")
     atendidas = sum(1 for f in familias if f.retirado_ciclo)
     return render_template(
         "resultados.html",
