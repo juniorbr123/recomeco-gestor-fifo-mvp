@@ -9,3 +9,6 @@ def create_app() -> Flask:
     from app.routes import bp
     app.register_blueprint(bp)
     return app
+
+
+app = create_app()
